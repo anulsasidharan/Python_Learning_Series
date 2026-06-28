@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EP01 — Python Roadmap for Developers | OrionVexa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0d1117;
+    --navy-2: #161b22;
+    --navy-3: #1c2333;
+    --navy-4: #21262d;
+    --teal: #2dd4bf;
+    --teal-dim: #1a9e8f;
+    --gold: #f59e0b;
+    --gold-dim: #d4860a;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --text-dim: #6e7681;
+    --border: rgba(48, 54, 61, 0.8);
+    --border-light: rgba(48, 54, 61, 0.4);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy-2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--teal);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--text-muted); font-weight: 400; }
+  .header-badges { display: flex; gap: 8px; }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-theory { color: #818cf8; border-color: #3730a3; background: rgba(55,48,163,0.15); }
+  .badge-beginner { color: var(--gold); border-color: var(--gold-dim); background: rgba(245,158,11,0.1); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(180deg, var(--navy-2) 0%, var(--navy) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+  .ep-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 6px 16px;
+    margin-bottom: 1.5rem;
+  }
+  .ep-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .ep-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .hero h1 .accent { color: var(--teal); }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto 2rem;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    background: var(--navy-2);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 2rem;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+  }
+  .progress-label span:first-child {
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+  }
+  .progress-pct {
+    font-family: var(--mono);
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .progress-track {
+    height: 4px;
+    background: var(--navy-4);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.8s ease;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .section-card.full-width {
+    grid-column: 1 / -1;
+  }
+  .card-header {
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .icon-teal { background: rgba(45,212,191,0.1); }
+  .icon-gold { background: rgba(245,158,11,0.1); }
+  .icon-purple { background: rgba(129,140,248,0.1); }
+  .icon-pink { background: rgba(244,114,182,0.1); }
+  .card-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .title-teal { color: var(--teal); }
+  .title-gold { color: var(--gold); }
+  .title-purple { color: #818cf8; }
+  .title-pink { color: #f472b4; }
+
+  /* CHECKLIST ITEMS */
+  .checklist { padding: 0.5rem 0; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.85rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item:hover { background: rgba(45,212,191,0.04); }
+  .check-item.done .check-label { color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--text-dim); }
+  .check-box {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--text-dim);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .check-item.done .check-box {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .check-tick {
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    display: none;
+  }
+  .check-item.done .check-tick { display: block; }
+  .check-label {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+
+  /* CAREER PATH SELECTOR */
+  .career-grid {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .career-card {
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .career-card:hover { border-color: var(--teal-dim); background: rgba(45,212,191,0.05); }
+  .career-card.selected { border-color: var(--teal); background: rgba(45,212,191,0.08); }
+  .career-card.selected .career-name { color: var(--teal); }
+  .career-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .career-name {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+    transition: color 0.2s;
+  }
+  .career-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+  .career-tools {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+  }
+  .tool-tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--text-dim);
+    background: var(--navy-4);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+  }
+
+  /* SKILL LEVEL SLIDER */
+  .skill-section { padding: 1.5rem; }
+  .skill-row {
+    margin-bottom: 1.2rem;
+  }
+  .skill-row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .skill-name { font-size: 0.85rem; color: var(--text); }
+  .skill-val {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--navy-4);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    cursor: pointer;
+    border: 2px solid var(--navy-2);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--teal);
+    cursor: pointer;
+    border: 2px solid var(--navy-2);
+  }
+  .skill-result {
+    margin-top: 1.2rem;
+    padding: 1rem;
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .skill-result .highlight { color: var(--teal); font-weight: 700; }
+  .skill-result .warn { color: var(--gold); }
+
+  /* 30-DAY PLANNER */
+  .planner-section { padding: 1.5rem; }
+  .planner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+  }
+  .pace-btns { display: flex; gap: 6px; }
+  .pace-btn {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--navy-3);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .pace-btn.active, .pace-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: rgba(45,212,191,0.08);
+  }
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .week-card {
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem;
+  }
+  .week-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .week-topic {
+    font-size: 0.8rem;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .week-ep {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+  }
+
+  /* EPISODE MAP */
+  .ep-map { padding: 1.5rem; }
+  .ep-phases { display: flex; flex-direction: column; gap: 1rem; }
+  .ep-phase { }
+  .phase-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .ep-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ep-chip {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--navy-3);
+    color: var(--text-muted);
+    cursor: default;
+    transition: all 0.15s;
+  }
+  .ep-chip.current {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: rgba(45,212,191,0.1);
+    font-weight: 700;
+  }
+  .ep-chip.done-chip {
+    border-color: rgba(45,212,191,0.3);
+    color: rgba(45,212,191,0.5);
+    background: rgba(45,212,191,0.05);
+    text-decoration: line-through;
+  }
+
+  /* PROJECT BOX */
+  .project-box {
+    grid-column: 1 / -1;
+    background: var(--navy-2);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+  .project-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .project-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(245,158,11,0.4);
+  }
+  .project-eyebrow-text {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+  .project-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .project-deliverables {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .deliverable {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+  .deliverable::before {
+    content: '→';
+    color: var(--gold);
+    font-family: var(--mono);
+    font-weight: 700;
+  }
+  .project-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #1a1200;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background 0.15s;
+  }
+  .project-cta:hover { background: var(--gold-dim); }
+
+  /* RESOURCES */
+  .resources { padding: 1.5rem; }
+  .resource-list { display: flex; flex-direction: column; gap: 8px; }
+  .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .resource-item:hover {
+    border-color: var(--teal-dim);
+    background: rgba(45,212,191,0.05);
+  }
+  .resource-icon {
+    font-size: 1rem;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .resource-text { flex: 1; }
+  .resource-name { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+  .resource-url { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); }
+  .resource-arrow { color: var(--text-dim); font-size: 0.8rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-2);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 2rem;
+  }
+  .footer-logo {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .footer-tagline { font-size: 0.8rem; color: var(--text-dim); font-family: var(--mono); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .main { grid-template-columns: 1fr; padding: 1.5rem 1rem; }
+    .section-card.full-width { grid-column: 1; }
+    .career-grid { grid-template-columns: 1fr; }
+    .week-grid { grid-template-columns: repeat(2, 1fr); }
+    .project-deliverables { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">OrionVexa <span>/ Python Series</span></div>
+  <div class="header-badges">
+    <span class="badge badge-theory">Theory</span>
+    <span class="badge badge-beginner">Beginner</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ep-badge">
+    <span class="ep-num">EP 01</span>
+    <span class="ep-label">Python for AI & Software Engineers</span>
+  </div>
+  <h1>Python <span class="accent">Roadmap</span><br/>for Developers</h1>
+  <p class="hero-sub">Overview of the complete Python journey — from syntax to AI engineering. Understand what to learn, in what order, and why each phase matters.</p>
+  <div class="hero-meta">
+    <span>⏱ 12–15 min video</span>
+    <div class="dot"></div>
+    <span>📘 4 key concepts</span>
+    <div class="dot"></div>
+    <span>🛠 4 hands-on tasks</span>
+    <div class="dot"></div>
+    <span>🎯 1 project</span>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-label">
+    <span>Your progress</span>
+    <span class="progress-pct" id="pct-display">0%</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+</div>
+
+<!-- MAIN GRID -->
+<main class="main">
+
+  <!-- KEY CONCEPTS -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-teal">📋</div>
+      <span class="card-title title-teal">Key Concepts</span>
+    </div>
+    <div class="checklist" id="concepts-list">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Why Python for software & AI engineers</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Career paths: backend, data, ML, AI</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Core vs advanced vs production skills</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Tools ecosystem overview</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">How this series is structured</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HANDS-ON -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-gold">🔧</div>
+      <span class="card-title title-gold">Hands-On Tasks</span>
+    </div>
+    <div class="checklist" id="handson-list">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Map your current skill level</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Set up a learning tracker</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Bookmark key resources</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <span class="check-label">Plan your first 30 days</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAREER PATH SELECTOR -->
+  <div class="section-card full-width">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🧭</div>
+      <span class="card-title title-purple">Choose Your Career Path</span>
+    </div>
+    <div class="career-grid">
+      <div class="career-card" onclick="selectCareer(this, 'backend')">
+        <div class="career-icon">⚙️</div>
+        <div class="career-name">Backend</div>
+        <div class="career-desc">Build APIs, services & business logic for web applications</div>
+        <div class="career-tools">
+          <span class="tool-tag">FastAPI</span>
+          <span class="tool-tag">Django</span>
+          <span class="tool-tag">PostgreSQL</span>
+          <span class="tool-tag">Redis</span>
+          <span class="tool-tag">Docker</span>
+        </div>
+      </div>
+      <div class="career-card" onclick="selectCareer(this, 'data')">
+        <div class="career-icon">📊</div>
+        <div class="career-name">Data</div>
+        <div class="career-desc">Build pipelines that move, transform & serve data at scale</div>
+        <div class="career-tools">
+          <span class="tool-tag">PySpark</span>
+          <span class="tool-tag">Airflow</span>
+          <span class="tool-tag">dbt</span>
+          <span class="tool-tag">Kafka</span>
+          <span class="tool-tag">pandas</span>
+        </div>
+      </div>
+      <div class="career-card" onclick="selectCareer(this, 'ai')">
+        <div class="career-icon">🤖</div>
+        <div class="career-name">AI / ML</div>
+        <div class="career-desc">Train models, build inference systems & deploy AI to production</div>
+        <div class="career-tools">
+          <span class="tool-tag">LangChain</span>
+          <span class="tool-tag">PyTorch</span>
+          <span class="tool-tag">HuggingFace</span>
+          <span class="tool-tag">Vector DB</span>
+          <span class="tool-tag">MLflow</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILL SELF-ASSESSMENT -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-teal">📈</div>
+      <span class="card-title title-teal">Skill Self-Assessment</span>
+    </div>
+    <div class="skill-section">
+      <div class="skill-row">
+        <div class="skill-row-header">
+          <span class="skill-name">Python syntax & basics</span>
+          <span class="skill-val" id="s1-val">0%</span>
+        </div>
+        <input type="range" min="0" max="100" value="0" step="10" oninput="updateSkill('s1',this.value)" />
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-header">
+          <span class="skill-name">Data structures (lists, dicts, sets)</span>
+          <span class="skill-val" id="s2-val">0%</span>
+        </div>
+        <input type="range" min="0" max="100" value="0" step="10" oninput="updateSkill('s2',this.value)" />
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-header">
+          <span class="skill-name">Object-oriented programming</span>
+          <span class="skill-val" id="s3-val">0%</span>
+        </div>
+        <input type="range" min="0" max="100" value="0" step="10" oninput="updateSkill('s3',this.value)" />
+      </div>
+      <div class="skill-row">
+        <div class="skill-row-header">
+          <span class="skill-name">Libraries & ecosystem</span>
+          <span class="skill-val" id="s4-val">0%</span>
+        </div>
+        <input type="range" min="0" max="100" value="0" step="10" oninput="updateSkill('s4',this.value)" />
+      </div>
+      <div class="skill-result" id="skill-result">
+        Rate your current Python knowledge above to get a personalised starting recommendation.
+      </div>
+    </div>
+  </div>
+
+  <!-- 30-DAY PLANNER -->
+  <div class="section-card">
+    <div class="card-header">
+      <div class="card-icon icon-gold">📅</div>
+      <span class="card-title title-gold">30-Day Learning Planner</span>
+    </div>
+    <div class="planner-section">
+      <div class="planner-header">
+        <span style="font-size:0.8rem; color:var(--text-muted);">Your pace:</span>
+        <div class="pace-btns">
+          <button class="pace-btn active" onclick="setPace(this, 'daily')">Daily</button>
+          <button class="pace-btn" onclick="setPace(this, '3x')">3×/week</button>
+          <button class="pace-btn" onclick="setPace(this, 'weekend')">Weekends</button>
+        </div>
+      </div>
+      <div class="week-grid" id="week-grid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- EPISODE MAP -->
+  <div class="section-card full-width">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🗺️</div>
+      <span class="card-title title-purple">Series Episode Map</span>
+    </div>
+    <div class="ep-map">
+      <div class="ep-phases">
+        <div class="ep-phase">
+          <div class="phase-label">Phase 1 — Core Foundations (EP 01–05)</div>
+          <div class="ep-chips">
+            <div class="ep-chip current">EP 01 — Roadmap</div>
+            <div class="ep-chip">EP 02 — Setup & First Script</div>
+            <div class="ep-chip">EP 03 — Data Types</div>
+            <div class="ep-chip">EP 04 — Functions & Scope</div>
+            <div class="ep-chip">EP 05 — OOP Basics</div>
+          </div>
+        </div>
+        <div class="ep-phase">
+          <div class="phase-label">Phase 2 — Intermediate Python (EP 06–11)</div>
+          <div class="ep-chips">
+            <div class="ep-chip">EP 06 — Decorators</div>
+            <div class="ep-chip">EP 07 — Generators & Iterators</div>
+            <div class="ep-chip">EP 08 — Async/Await</div>
+            <div class="ep-chip">EP 09 — APIs & HTTP</div>
+            <div class="ep-chip">EP 10 — Databases</div>
+            <div class="ep-chip">EP 11 — File Systems</div>
+          </div>
+        </div>
+        <div class="ep-phase">
+          <div class="phase-label">Phase 3 — Professional Python (EP 12–14)</div>
+          <div class="ep-chips">
+            <div class="ep-chip">EP 12 — Testing with pytest</div>
+            <div class="ep-chip">EP 13 — Packaging & Poetry</div>
+            <div class="ep-chip">EP 14 — Project Structure</div>
+          </div>
+        </div>
+        <div class="ep-phase">
+          <div class="phase-label">Phase 4 — Python for Data (EP 15–17)</div>
+          <div class="ep-chips">
+            <div class="ep-chip">EP 15 — pandas & polars</div>
+            <div class="ep-chip">EP 16 — NumPy Essentials</div>
+            <div class="ep-chip">EP 17 — PySpark Intro</div>
+          </div>
+        </div>
+        <div class="ep-phase">
+          <div class="phase-label">Phase 5 — Python for AI (EP 18–20)</div>
+          <div class="ep-chips">
+            <div class="ep-chip">EP 18 — LangChain & LLMs</div>
+            <div class="ep-chip">EP 19 — Vector Databases</div>
+            <div class="ep-chip">EP 20 — AI Agent Patterns</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT -->
+  <div class="project-box">
+    <div class="project-eyebrow">
+      <div class="project-dot"></div>
+      <span class="project-eyebrow-text">EP 01 Project</span>
+    </div>
+    <div class="project-title">Personal Python Learning Roadmap</div>
+    <p class="project-desc">Create a visual roadmap document that maps your current skill level, target career path, and 30/60/90-day milestones. This is the north star you'll reference throughout the entire series.</p>
+    <div class="project-deliverables">
+      <div class="deliverable">Current skill baseline (honest self-assessment)</div>
+      <div class="deliverable">Target career path with rationale</div>
+      <div class="deliverable">30-day milestone with episode targets</div>
+      <div class="deliverable">60-day milestone with projects to ship</div>
+      <div class="deliverable">90-day milestone with career goal</div>
+      <div class="deliverable">Tools & environment setup checklist</div>
+    </div>
+    <a href="#" class="project-cta" onclick="markProjectStarted(event)">
+      Start My Roadmap →
+    </a>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="section-card full-width">
+    <div class="card-header">
+      <div class="card-icon icon-pink">🔗</div>
+      <span class="card-title title-pink">Key Resources</span>
+    </div>
+    <div class="resources">
+      <div class="resource-list">
+        <a href="https://docs.python.org/3/" class="resource-item" target="_blank">
+          <span class="resource-icon">🐍</span>
+          <div class="resource-text">
+            <div class="resource-name">Official Python Documentation</div>
+            <div class="resource-url">docs.python.org/3/</div>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://realpython.com" class="resource-item" target="_blank">
+          <span class="resource-icon">📖</span>
+          <div class="resource-text">
+            <div class="resource-name">Real Python — Tutorials & Guides</div>
+            <div class="resource-url">realpython.com</div>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://github.com/anulsasidharan" class="resource-item" target="_blank">
+          <span class="resource-icon">💻</span>
+          <div class="resource-text">
+            <div class="resource-name">OrionVexa GitHub — Series Code Samples</div>
+            <div class="resource-url">github.com/anulsasidharan</div>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+        <a href="https://orionvexa.ca" class="resource-item" target="_blank">
+          <span class="resource-icon">🌐</span>
+          <div class="resource-text">
+            <div class="resource-name">OrionVexa — AI Engineering Resources</div>
+            <div class="resource-url">orionvexa.ca</div>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OrionVexa</div>
+  <div class="footer-tagline">Python for AI & Software Engineers — EP 01 of 20</div>
+</footer>
+
+<script>
+  // ── PROGRESS TRACKER ──────────────────────────────────────
+  let totalItems = 0;
+  let checkedItems = 0;
+
+  function countItems() {
+    totalItems = document.querySelectorAll('.check-item').length;
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('done');
+    checkedItems = document.querySelectorAll('.check-item.done').length;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const pct = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+    document.getElementById('pct-display').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  // ── CAREER PATH ───────────────────────────────────────────
+  function selectCareer(el, path) {
+    document.querySelectorAll('.career-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // ── SKILL ASSESSMENT ─────────────────────────────────────
+  const skillVals = { s1: 0, s2: 0, s3: 0, s4: 0 };
+
+  function updateSkill(key, val) {
+    skillVals[key] = parseInt(val);
+    document.getElementById(key + '-val').textContent = val + '%';
+    renderSkillResult();
+  }
+
+  function renderSkillResult() {
+    const avg = Math.round(Object.values(skillVals).reduce((a, b) => a + b, 0) / 4);
+    let msg = '';
+    if (avg === 0) {
+      msg = 'Rate your skills above to get a recommendation.';
+    } else if (avg < 25) {
+      msg = `<span class="highlight">Starting point: Complete beginner.</span>\n\nStart from Episode 2 and don't skip any episode. Focus on understanding concepts over memorizing syntax. Aim for 1 episode per day.`;
+    } else if (avg < 50) {
+      msg = `<span class="highlight">Starting point: Some foundations.</span>\n\nYou can move quickly through Episodes 2–4. Pay close attention to OOP (Episode 5) and async patterns (Episode 8) — these are usually gaps at your level.`;
+    } else if (avg < 75) {
+      msg = `<span class="highlight">Starting point: Intermediate.</span> <span class="warn">Recommended: Episode 6+</span>\n\nYour core is solid. Jump to the Intermediate Phase. Focus on professional patterns: testing, packaging, async. Your gap is likely production skills.`;
+    } else {
+      msg = `<span class="highlight">Starting point: Advanced.</span> <span class="warn">Recommended: Phase 4 or 5</span>\n\nYou're ready for specialisation. If your goal is AI/ML roles, go straight to the Python for AI phase. Use earlier episodes as reference only.`;
+    }
+    document.getElementById('skill-result').innerHTML = msg.replace(/\n/g, '<br/>');
+  }
+
+  // ── 30-DAY PLANNER ───────────────────────────────────────
+  const paceData = {
+    daily: [
+      { week: 'Week 1', topic: 'Core Foundations', ep: 'EP 01–07' },
+      { week: 'Week 2', topic: 'OOP & Async', ep: 'EP 08–11' },
+      { week: 'Week 3', topic: 'APIs & Databases', ep: 'EP 12–15' },
+      { week: 'Week 4', topic: 'Data & AI Intro', ep: 'EP 16–20' },
+    ],
+    '3x': [
+      { week: 'Week 1', topic: 'Setup & Basics', ep: 'EP 01–03' },
+      { week: 'Week 2', topic: 'Functions & OOP', ep: 'EP 04–06' },
+      { week: 'Week 3', topic: 'Intermediate', ep: 'EP 07–09' },
+      { week: 'Week 4', topic: 'Pro Patterns', ep: 'EP 10–12' },
+    ],
+    weekend: [
+      { week: 'Week 1–2', topic: 'Core Python', ep: 'EP 01–04' },
+      { week: 'Week 3–4', topic: 'OOP & Async', ep: 'EP 05–08' },
+      { week: 'Week 5–6', topic: 'APIs & DBs', ep: 'EP 09–12' },
+      { week: 'Week 7–8', topic: 'Data & AI', ep: 'EP 13–20' },
+    ],
+  };
+
+  function renderPlanner(pace) {
+    const grid = document.getElementById('week-grid');
+    grid.innerHTML = paceData[pace].map(w => `
+      <div class="week-card">
+        <div class="week-label">${w.week}</div>
+        <div class="week-topic">${w.topic}</div>
+        <div class="week-ep">${w.ep}</div>
+      </div>
+    `).join('');
+  }
+
+  function setPace(btn, pace) {
+    document.querySelectorAll('.pace-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderPlanner(pace);
+  }
+
+  // ── PROJECT CTA ───────────────────────────────────────────
+  function markProjectStarted(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Project Started!';
+    btn.style.background = 'var(--teal)';
+    btn.style.color = 'var(--navy)';
+    updateProgress();
+  }
+
+  // ── INIT ──────────────────────────────────────────────────
+  countItems();
+  renderPlanner('daily');
+
+  // Animate progress bar on load
+  setTimeout(() => {
+    document.getElementById('progress-fill').style.width = '0%';
+  }, 300);
+</script>
+</body>
+</html>
